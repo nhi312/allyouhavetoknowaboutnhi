@@ -1,0 +1,62 @@
+# archivedbynessa.space
+# Search engines and link previews are welcome.
+# AI training and AI scraping bots are not: the words, photos and videos
+# on this site may not be used to train or feed AI models.
+
+# ── OpenAI ──
+User-agent: GPTBot
+User-agent: ChatGPT-User
+User-agent: OAI-SearchBot
+# ── Anthropic ──
+User-agent: ClaudeBot
+User-agent: Claude-Web
+User-agent: Claude-User
+User-agent: Claude-SearchBot
+User-agent: anthropic-ai
+# ── Google AI (Gemini / Vertex). Does not affect Google Search. ──
+User-agent: Google-Extended
+User-agent: GoogleOther
+User-agent: GoogleOther-Image
+User-agent: GoogleOther-Video
+User-agent: Google-CloudVertexBot
+# ── Apple AI. Does not affect Siri / Spotlight search. ──
+User-agent: Applebot-Extended
+# ── Meta AI ──
+User-agent: Meta-ExternalAgent
+User-agent: Meta-ExternalFetcher
+User-agent: FacebookBot
+# ── Others ──
+User-agent: CCBot
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Bytespider
+User-agent: Amazonbot
+User-agent: cohere-ai
+User-agent: cohere-training-data-crawler
+User-agent: MistralAI-User
+User-agent: DuckAssistBot
+User-agent: YouBot
+User-agent: AI2Bot
+User-agent: Ai2Bot-Dolma
+User-agent: Diffbot
+User-agent: Timpibot
+User-agent: ImagesiftBot
+User-agent: img2dataset
+User-agent: omgili
+User-agent: omgilibot
+User-agent: Webzio-Extended
+User-agent: Kangaroo Bot
+User-agent: PanguBot
+User-agent: Scrapy
+User-agent: ICC-Crawler
+User-agent: VelenPublicWebCrawler
+User-agent: Brightbot 1.0
+User-agent: QualifiedBot
+User-agent: SemrushBot-OCOB
+User-agent: Factset_spyderbot
+User-agent: TikTokSpider
+Disallow: /
+
+# Everyone else (Google Search, Bing, LinkedIn / Facebook link previews …)
+User-agent: *
+Allow: /
