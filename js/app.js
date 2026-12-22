@@ -31,8 +31,6 @@
   const folders = $('#experience');
   const header = $('#siteHeader');
 
-  let grainReady = false; // the paper grain waits until the collage has settled
-
   /* ───────── greeting: build the objects ───────── */
   const objWrap = $('#objects');
   const objEls = OBJECTS.map((o) => {
@@ -245,8 +243,6 @@
 
   const px = (v) => Math.round(v * 10) / 10;
   function renderIntro(p) {
-    /* the greeting's paper grain only runs while the greeting is at rest */
-    flag(intro, 'grain-on', grainReady && p < 0.002 && !reduce.matches);
     set(intro, 'visibility', p >= 1 ? 'hidden' : 'visible');
     // no early return at p = 1: pieces with their own visibility must be hidden too (it only runs when p changes)
 
@@ -597,33 +593,40 @@
       contactCard.style.left = '';
     }
   }
-  /* every video in a folder plays muted at 3x while the mouse is over it.
-     Unmuting it with its controls keeps it playing at normal speed. */
+  /* every video in a folder shows a muted 3x preview while the mouse is over it.
+     The preview is its own small file in images/video/hover/, already sped up:
+     playing the full video at 3x means decoding and downloading three times as
+     much, which stuttered. Unmuting or going fullscreen swaps in the full video
+     at the same moment, at normal speed.
+     New video: ffmpeg -i in.mp4 -an -vf "setpts=PTS/3,fps=30,scale=640:-2" -crf 27 -movflags +faststart images/video/hover/in.mp4 */
   const HOVER_RATE = 3;
+  const hoverSrc = (src) => 'images/video/hover/' + src.split('/').pop();
   function hoverPlay(root) {
     root.querySelectorAll('video[controls]').forEach((v) => {
+      const full = v.getAttribute('src');
+      const toFull = () => { // the visitor wants to watch it: full video, normal speed, keep going
+        if (!v.dataset.hover) return;
+        delete v.dataset.hover;
+        const at = v.currentTime * HOVER_RATE;
+        v.src = full;
+        v.currentTime = at;
+        v.play().catch(() => {});
+      };
       v.addEventListener('pointerenter', (ev) => {
-        if (ev.pointerType !== 'mouse' || !v.paused) return;
+        if (ev.pointerType !== 'mouse' || !v.paused || v.currentTime > 0) return; // leave a half-watched video where it was
         v.muted = true;
-        v.defaultPlaybackRate = HOVER_RATE;
-        v.playbackRate = HOVER_RATE;
         v.dataset.hover = '1';
-        const p = v.play();
-        if (p) p.then(() => { v.playbackRate = HOVER_RATE; }).catch(() => {});
+        v.src = hoverSrc(full);
+        v.play().catch(() => {});
       });
       v.addEventListener('pointerleave', (ev) => {
         if (ev.pointerType !== 'mouse' || !v.dataset.hover) return;
         delete v.dataset.hover;
-        v.defaultPlaybackRate = 1;
-        v.pause();
-        v.load(); // back to its thumbnail
+        v.src = full; // back to its thumbnail
       });
-      v.addEventListener('volumechange', () => {
-        if (!v.dataset.hover || v.muted) return;
-        delete v.dataset.hover; // the visitor wants to watch it: normal speed, keep going
-        v.defaultPlaybackRate = 1;
-        v.playbackRate = 1;
-      });
+      v.addEventListener('volumechange', () => { if (!v.muted) toFull(); });
+      v.addEventListener('error', () => { if (v.dataset.hover) toFull(); }); // no preview file yet: play the full one, muted
+      v.addEventListener('fullscreenchange', () => { if (document.fullscreenElement === v) toFull(); });
     });
   }
 
@@ -750,7 +753,6 @@
       intro.classList.add('objs-ready');
       dirty();
       setTimeout(() => { intro.classList.add('grain-ok'); }, 500);
-      setTimeout(() => { grainReady = true; dirty(); }, 900);
       (window.requestIdleCallback || ((f) => setTimeout(f, 300)))(loadLater, { timeout: 1500 });
     });
   });

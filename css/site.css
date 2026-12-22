@@ -52,19 +52,11 @@ button { font: inherit; color: inherit; }
 .folders { z-index: 2; visibility: hidden; }
 .stage { position: absolute; left: 50%; top: 50%; width: var(--W); height: var(--H); transform: translate(-50%, -50%) scale(var(--s)); }
 
-/* paper grain: a noise tile masked to each object's own shape. It only
-   flickers while the greeting is at rest (.grain-on): an endless blend-mode
-   animation on a dozen layers was what made the first scroll stutter.     */
+/* paper grain: a still noise tile masked to each object's own shape. Keep it
+   still: animating background-position repaints a dozen masked blend layers on
+   the CPU, which kept most of a core busy whenever the greeting was on screen. */
 .grain { position: absolute; inset: 0; pointer-events: none; background-image: var(--noise); background-size: 150px 150px; mix-blend-mode: overlay; opacity: .8; -webkit-mask-size: 100% 100%; mask-size: 100% 100%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; }
-.grain-on .grain { animation: grain .6s steps(6) infinite; }
-/* phones: keep the grain still. Repainting a dozen masked blend layers ten
-   times a second drains the battery and makes the first swipe stutter.    */
-@media (hover: none), (pointer: coarse), (max-width: 767px) { .grain-on .grain { animation: none; } }
 .grain--rect { border-radius: inherit; }
-@keyframes grain {
-  0% { background-position: 0 0; } 17% { background-position: -60px 40px; } 33% { background-position: 50px -70px; }
-  50% { background-position: -90px -30px; } 67% { background-position: 30px 80px; } 83% { background-position: 80px 10px; } 100% { background-position: 0 0; }
-}
 
 /* greeting */
 .obj { position: absolute; will-change: transform; }
@@ -512,7 +504,6 @@ button { font: inherit; color: inherit; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .grain { animation: none; }
   #objects, .hello { transition: none; }
   .scroll-hint svg { animation: none; }
   .contact.is-open .contact-card { animation: none; transform: rotate(2.5deg); }
