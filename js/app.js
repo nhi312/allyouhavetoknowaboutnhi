@@ -76,7 +76,8 @@
   /* ───────── folders ───────── */
   /* folder previews are small: use the 800px copy from images/sm/ */
   const thumbSrc = (src) => (/^images\/.+\.(jpe?g|png)$/i.test(src) ? src.replace(/^images\//, 'images/sm/') : src);
-  const NICK = { nstc: 'NSTC', apie: 'APIE', hanei: 'HaneiAI', buildtolaunch: 'buildtolaunch', luminara: 'Luminara', epiphany: 'Epiphany', virtue: 'Virtue’s Spring', vrupc: 'VRUPC', yearbook: 'Yearbook', freelance: 'Freelance', framing: 'Framing' };
+  const NICK = { nstc: 'NSTC', apie: 'APIE', hanei: 'HaneiAI', buildtolaunch: 'buildtolaunch', luminara: 'Luminara', epiphany: 'Epiphany', virtue: 'Virtue’s Spring', vrupc: 'VRUPC', yearbook: 'Yearbook', outside: 'Outside desks' };
+  const TOTAL = String(ENTRIES.length + 2).padStart(2, '0'); // folders 01-02 are the film roll
   const stack = $('#stack');
   const lis = ENTRIES.map((e, k) => {
     const li = document.createElement('li');
@@ -89,11 +90,11 @@
       <a class="folder" href="#${e.id}" data-k="${k}" aria-label="Folder ${e.no}: ${e.stackTitle.replace(/&amp;/g, '&')}, ${e.role.replace(/&amp;/g, '&')}. Open">
         <span class="folder-in">
           <span class="folder-slip" style="background:${slipBg};transform:rotate(${slipRot}deg)"></span>
-          <span class="folder-tab">№ ${e.no} · ${e.cat}</span>
+          <span class="folder-tab">№ ${e.no} · ${e.tab || e.cat}</span>
           <span class="folder-body">
             <span class="folder-strip"><b>${e.stackTitle}</b><span>${e.stackMeta}</span></span>
             <span class="folder-paper">
-              <span class="fp-meta"><span>Folder ${e.no} / 13 · ${e.cat}</span><span>${e.when}</span></span>
+              <span class="fp-meta"><span>Folder ${e.no} / ${TOTAL} · ${e.cat}</span><span>${e.when}</span></span>
               <span class="fp-title"><b>${e.stackTitle}</b><i>${e.role}</i></span>
               <span class="fp-row">
                 <span class="fp-text">
@@ -314,7 +315,7 @@
      deck. Scrolling down, the front folder drops past the bottom edge, slides
      up BEHIND everything and lands at the very back of the deck, behind the
      last folder, while the next one comes down into the front. The order is
-     a loop, so after folder 13 the first folders are waiting again.
+     a loop, so after the last folder the first ones are waiting again.
      h = folder height, front = its top, step = gap between fanned folders,
      ds = shrink per fanned folder, max = folders fanned out, fall = how far
      the front folder drops, edge = gap between folders in the deck.       */
@@ -545,8 +546,8 @@
     paper.className = 'sheet-paper t-' + (e.theme || 'archive');
     paper.style.setProperty('--acc', e.theme ? '' : (e.id === 'virtue' ? '#8A6D3B' : e.color));
     if (e.theme) paper.style.removeProperty('--acc');
-    sheetTab.innerHTML = `№ ${e.no} · ${e.cat}`;
-    sheetWhere.innerHTML = `Folder ${e.no} / 13<span class="long"> · ${e.cat}</span>`;
+    sheetTab.innerHTML = `№ ${e.no} · ${e.tab || e.cat}`;
+    sheetWhere.innerHTML = `Folder ${e.no} / ${TOTAL}<span class="long"> · ${e.cat}</span>`;
     prevBtn.innerHTML = navLabel(k - 1, -1);
     nextBtn.innerHTML = navLabel(k + 1, 1);
     prevBtn.hidden = k === 0;
@@ -554,6 +555,8 @@
     prevBtn.setAttribute('aria-label', k > 0 ? `Previous folder: ${NICK[ENTRIES[k - 1].id]}` : '');
     nextBtn.setAttribute('aria-label', k < ENTRIES.length - 1 ? `Next folder: ${NICK[ENTRIES[k + 1].id]}` : '');
     sheetBody.innerHTML = window.renderCard(e);
+    hoverPlay(sheetBody);
+    if (window.onCardRendered) window.onCardRendered(e, sheetBody); // folder 12 wires up its video previews
     paper.scrollTop = 0;
     if (modal.hidden) {
       lastFocus = document.activeElement;
@@ -594,6 +597,36 @@
       contactCard.style.left = '';
     }
   }
+  /* every video in a folder plays muted at 3x while the mouse is over it.
+     Unmuting it with its controls keeps it playing at normal speed. */
+  const HOVER_RATE = 3;
+  function hoverPlay(root) {
+    root.querySelectorAll('video[controls]').forEach((v) => {
+      v.addEventListener('pointerenter', (ev) => {
+        if (ev.pointerType !== 'mouse' || !v.paused) return;
+        v.muted = true;
+        v.defaultPlaybackRate = HOVER_RATE;
+        v.playbackRate = HOVER_RATE;
+        v.dataset.hover = '1';
+        const p = v.play();
+        if (p) p.then(() => { v.playbackRate = HOVER_RATE; }).catch(() => {});
+      });
+      v.addEventListener('pointerleave', (ev) => {
+        if (ev.pointerType !== 'mouse' || !v.dataset.hover) return;
+        delete v.dataset.hover;
+        v.defaultPlaybackRate = 1;
+        v.pause();
+        v.load(); // back to its thumbnail
+      });
+      v.addEventListener('volumechange', () => {
+        if (!v.dataset.hover || v.muted) return;
+        delete v.dataset.hover; // the visitor wants to watch it: normal speed, keep going
+        v.defaultPlaybackRate = 1;
+        v.playbackRate = 1;
+      });
+    });
+  }
+
   function openContact() {
     clearTimeout(contactTimer);
     contactLayer.classList.remove('is-closing');
@@ -674,6 +707,9 @@
   if ('ResizeObserver' in window) new ResizeObserver(dvdMeasure).observe(foot);
   if ('IntersectionObserver' in window) new IntersectionObserver((es) => dvdRun(es[0].isIntersecting)).observe(foot);
   else dvdRun(true);
+
+  /* folder 12 opens the contact card from its "DM me" buttons */
+  window.ARCHIVE_UI = { openContact, go };
 
   /* ───────── start ───────── */
   function fromHash() {

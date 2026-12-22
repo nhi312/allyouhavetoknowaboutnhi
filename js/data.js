@@ -55,7 +55,7 @@
     { title: '…But I believe it might solve someone else’s pain too', out: 8, from: 6, to: 7, label: 'for you too' }
   ];
 
-  /* ───────── the folders (03 - 13) ───────── */
+  /* ───────── the folders (03 - 12) ───────── */
   const ENTRIES = [
     {
       id: 'nstc', theme: 'nstc', cat: 'Personal Projects', color: '#2F57D6', ink: '#F5F3EE',
@@ -178,50 +178,43 @@
         { src: I('yearbook-video.mp4'), cap: 'the film', kind: 'video', ar: 0.562, poster: I('posters/yearbook-video.jpg') }
       ],
       links: []
-    },
-    {
-      id: 'freelance', cat: 'Other', color: '#4E7A5A', ink: '#EEF3EC',
-      title: 'Freelance', stackTitle: 'Freelance', stackMeta: 'Web &amp; UI-UX Designer · Nov 2025 – Present',
-      role: 'Web &amp; UI-UX Designer · Builder', when: 'Nov 2025 – Present',
-      tags: ['Web Design', 'UI-UX', 'Front-end', 'Prototyping'],
-      short: 'Client web design, plus learning tools I build for fun with Claude.',
-      story: 'People helped me with my applications, now it’s my turn. Client web and UI-UX projects, plus small tools I build for fun. Case studies coming soon.',
-      winsLabel: 'What I make',
-      wins: ['Client <b>web design and UI-UX</b> projects', '<b>Mandarin stroke order</b> - a tool for practising character strokes', '<b>Radical Box</b> - the 214 Kangxi radicals with games and stroke practice', '<b>K-means Quest</b> - a six-step practice site for learning K-means', '<b>Folks</b> - your guide to studying abroad in Taiwan (coming soon)'],
-      cover: [I('kmeans-hand.jpg'), I('stroke-practice.jpg'), I('radical-cards.jpg'), I('radical-grid.jpg')],
-      coverCap: 'Fig. 01 · K-means Quest, Mandarin stroke order, Radical Box',
-      media: [
-        { src: I('kmeans-hand.jpg'), cap: 'K-means Quest, step 2', ar: 1.6, url: 'https://nhi312.github.io/kmeans-quest/' },
-        { src: I('kmeans-3d.jpg'), cap: 'K-means Quest, the 3D lab', ar: 1.6, url: 'https://nhi312.github.io/kmeans-quest/' },
-        { src: I('stroke-pick.jpg'), cap: 'Stroke order, pick your textbook', ar: 1.6, url: 'https://nhi312.github.io/mandarinstrokeorder/' },
-        { src: I('stroke-lesson.jpg'), cap: 'Stroke order, lesson vocabulary', ar: 1.6, url: 'https://nhi312.github.io/mandarinstrokeorder/' },
-        { src: I('stroke-practice.jpg'), cap: 'Stroke order, practice', ar: 1.6, url: 'https://nhi312.github.io/mandarinstrokeorder/' },
-        { src: I('radical-home.jpg'), cap: 'Radical Box, home', ar: 1.6, url: 'https://nhi312.github.io/radical-box/' },
-        { src: I('radical-cards.jpg'), cap: 'Radical Box, flashcards', ar: 1.6, url: 'https://nhi312.github.io/radical-box/' },
-        { src: I('radical-grid.jpg'), cap: 'Radical Box, all 214 radicals', ar: 1.6, url: 'https://nhi312.github.io/radical-box/' }
-      ],
-      links: [['K-means Quest', 'https://nhi312.github.io/kmeans-quest/'], ['Mandarin stroke order', 'https://nhi312.github.io/mandarinstrokeorder/'], ['Radical Box', 'https://nhi312.github.io/radical-box/']]
-    },
-    {
-      id: 'framing', cat: 'Other', color: '#8C8C3E', ink: '#1D1D0C',
-      title: 'Framing Projects', stackTitle: 'Framing Projects', stackMeta: 'Director &amp; Creator · 2024 – Present',
-      role: 'Director &amp; Creator', when: '2024 – Present',
-      tags: ['Video', 'Direction', 'Editing', 'Storytelling'],
-      short: 'I direct, so I edit. Being a content creator seems fun during this era.',
-      story: 'Every video I’ve directed lives in this folder. The name comes from the fundamental question of filmmaking: what do you include in the frame, and what do you leave out?',
-      winsLabel: 'In this folder',
-      wins: ['<b>Teacher’s Day 2024</b> - "10 things Mr. Thuy can’t live without"', '<b>Bookweek 2024 podcast</b> - "The Spoiled Kid"', '<b>Snapshots from Taiwan</b> - life in Taipei'],
-      media: [
-        { src: I('teacher-day-2024-mr-thuy.jpg'), cap: 'Teacher’s Day 2024, behind the scenes', ar: 0.75 },
-        { src: I('teacher-day.mp4'), cap: 'Teacher’s Day 2024', kind: 'video', ar: 1.778, poster: I('posters/teacher-day.jpg') },
-        { src: I('podcast.mp4'), cap: 'The Spoiled Kid', kind: 'video', ar: 1.778, poster: I('posters/podcast.jpg') },
-        { src: I('vlog.mp4'), cap: 'Snapshots, Taipei', kind: 'video', ar: 1.778, poster: I('posters/vlog.jpg') }
-      ],
-      links: []
+    }
+    ,{
+      id: 'outside', theme: 'outside', cat: 'Other', tab: 'Outside desks',
+      color: 'linear-gradient(90deg, #BFD3EE 0%, #CFC2EE 25%, #F4BCD3 48%, #F6C79A 72%, #D6E99A 100%)', ink: '#1E1A16',
+      stackTitle: 'Stuffs I do outside desks', stackMeta: 'Tools + videos · 2024 – Present',
+      when: '2024 – Present', role: 'Builder · Director',
+      short: 'Small tools I build for my own pain points, plus the films and Claude animations I make.',
+      tags: ['Web', 'Tools', 'Video', 'Animation'],
+      thumb: I('kmeans-3d.jpg')
     }
   ];
 
   ENTRIES.forEach((e, i) => { e.no = String(i + 3).padStart(2, '0'); });
 
-  window.ARCHIVE = { OBJECTS, FRAMES, STAGES, ENTRIES, I, A };
+  /* ───────── folder 12 · stuffs I do outside desks: what its card shows ─────────
+     tools open the live site; videos play a muted 3x preview on hover and
+     open a small card that points to the contact card for the full video   */
+  const OUTSIDE = {
+    no: '12',
+    title: [I('kmeans-hand.jpg'), I('radical-cards.jpg'), I('out-anim-umap.jpg'), I('posters/teacher-day.jpg'), I('stroke-practice.jpg')],
+    tools: [
+      { tag: 'Tool 01', title: 'K-means Quest', url: 'https://nhi312.github.io/kmeans-quest/', img: I('kmeans-3d.jpg'), pos: 'top', alt: 'K-means Quest, the 3D lab with a spinning point cloud', meta: '2026 · Web · Study tool', line: 'Learn K-means by playing', color: '#BFD3EE' },
+      { tag: 'Tool 02', title: 'Stroke order', cap: 'Mandarin stroke order', url: 'https://nhi312.github.io/mandarinstrokeorder/', img: I('stroke-lesson.jpg'), pos: 'center', alt: 'Mandarin stroke order, lesson vocabulary cards', meta: '2026 · Web · Practice', line: 'Mandarin, one character at a time', color: '#F4BCD3' },
+      { tag: 'Tool 03', title: 'Radical Box', url: 'https://nhi312.github.io/radical-box/', img: I('radical-home.jpg'), pos: 'top', alt: 'Radical Box home screen with progress for 214 radicals', meta: '2026 · Web · Game', line: 'The 214 radicals, as games', color: '#F6C79A' },
+      { tag: 'Tool 04', title: 'PIL term game', url: 'https://nhi312.github.io/pil-term-game/', img: I('pil-game.jpg'), pos: 'left top', alt: 'PIL term game, the home screen with the 14 weeks and the final exam mode', meta: '2026 · Web · Quiz game', line: 'Public International Law, week by week', color: '#D6E99A' }
+    ],
+    videos: [
+      { tag: 'Video 01', title: 'Teacher’s Day', cap: 'Teacher’s Day 2024', poster: I('posters/teacher-day.jpg'), preview: I('video/prev-teacher-day.mp4'), meta: '2024 · Film · Director', line: '10 things Mr. Thuy can’t live without', color: '#CFC2EE' },
+      { tag: 'Video 02', title: 'The Spoiled Kid', cap: 'The Spoiled Kid, podcast', poster: I('posters/podcast.jpg'), preview: I('video/prev-podcast.mp4'), meta: '2024 · Podcast · Director', line: 'Our Bookweek podcast', color: '#F3E39A' },
+      { tag: 'Video 03', title: 'My First Week', cap: 'Snapshots, Taipei', poster: I('posters/vlog.jpg'), preview: I('video/prev-vlog.mp4'), meta: 'Vlog · Taipei', line: 'After the winter break', color: '#BFE3D8' },
+      { tag: 'Video 04', title: 'K-means, like I’m 5', cap: 'K-means, like I’m 5', poster: I('out-anim-kmeans.jpg'), preview: I('video/prev-kmeans.mp4'), meta: '2026 · Animation · Claude', line: 'Our K-means step, simply', color: '#BFD3EE' },
+      { tag: 'Video 05', title: 'Fuzzy c-means', cap: 'Fuzzy c-means', poster: I('out-anim-fcm.jpg'), preview: I('video/prev-fcm.mp4'), meta: '2026 · Animation · Claude', line: 'A little of every team', color: '#F4BCD3' },
+      { tag: 'Video 06', title: 'Topic words', cap: 'Topic words', poster: I('out-anim-topic.jpg'), preview: I('video/prev-topic.mp4'), meta: '2026 · Animation · Claude', line: 'Where topic words come from', color: '#F6C79A' },
+      { tag: 'Video 07', title: 'Server tools', cap: 'Server tools', poster: I('out-anim-server.jpg'), preview: I('video/prev-server.mp4'), meta: '2026 · Animation · Claude', line: 'Eight tools, one trip', color: '#D6E99A' }
+    ]
+  };
+
+
+  window.ARCHIVE = { OBJECTS, FRAMES, STAGES, ENTRIES, OUTSIDE, I, A };
 })();

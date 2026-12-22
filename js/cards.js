@@ -84,6 +84,20 @@
       <div class="c-story"><span class="c-label">My story</span>
         <p>I manage content across 4 social channels and coordinate a 4-person content team plus <span class="apie-hl">freelancers</span>.</p>
       </div>
+      <section class="c-gallery apie-tc" aria-label="Teacher community">
+        <div class="c-gallery-head"><span class="c-label">Teacher community · recruit, onboard, run</span><span class="c-label">Fig. 07 - 08</span></div>
+        <div class="apie-tc-row">
+          <p class="apie-tc-lede">I also build the teacher side: I find the teachers, welcome them in, and keep the <span class="apie-hl">community</span> running.</p>
+          <div class="c-wins"><ol>${wins([
+            '<b>Recruitment</b>: I find English and German teachers through my own Threads posts and tutor communities, then walk each one through the application in DMs',
+            '<b>Onboarding</b>: live welcome workshops on Google Meet, with the feedback form, the teachers’ Zalo group and a 30-day guide',
+            '<b>Management and operations</b>: I run the teacher community day to day, from answering questions to passing feedback to the product team'], 'N° ')}</ol></div>
+        </div>
+        <div class="g-row">
+          ${fig({ src: I('apie-workshop.jpg'), cap: 'Fig. 07 · The welcome workshop', alt: 'The APIE Teacher welcome workshop on Google Meet, with the join-the-community slide', ar: 16 / 10 })}
+          ${fig({ src: I('video/apie-welcome-teachers.mp4'), kind: 'video', poster: I('apie-welcome-poster.jpg'), cap: 'Fig. 08 · Welcome Teachers video', ar: 16 / 10 })}
+        </div>
+      </section>
       <section class="c-gallery" aria-label="Gallery">
         <div class="c-gallery-head"><span class="c-label">Gallery · the work behind the numbers</span><span class="c-label">Fig. 02 - 06</span></div>
         <div class="g-row">
@@ -201,6 +215,14 @@
           ${fig({ src: I('b2l-post-podcast.jpg'), cap: 'Builder to Builder', alt: 'Builder to Builder podcast section of the community update', ar: 187 / 340, pos: 'top' }, '', s)}
         </div>
         ${sticker('tulip', 36, 'st-tulip')}
+      </section>
+      <section class="c-gallery b2l-gallery" aria-label="Videos">
+        <div class="c-gallery-head"><span class="b2l-h b2l-h--lg">Videos</span><span class="b2l-eyebrow">Intro · Walkthrough · Trà Đá Mentee</span></div>
+        <div class="g-row">
+          ${fig({ src: I('video/b2l-intro.mp4'), kind: 'video', poster: I('b2l-intro-thumb.jpg'), cap: 'Intro to Build to Launch', ar: 16 / 9 }, '', s)}
+          ${fig({ src: I('video/b2l-walkthrough.mp4'), kind: 'video', poster: I('b2l-walkthrough-thumb.jpg'), cap: 'How it works, the walkthrough', ar: 16 / 9 }, '', s)}
+          ${fig({ src: I('video/b2l-tra-da-mentee.mp4'), kind: 'video', poster: I('b2l-tra-da-poster.jpg'), cap: 'Trà Đá Mentee thank-you', ar: 0.8 }, '', s)}
+        </div>
       </section>`;
   }
 
@@ -239,6 +261,7 @@
     if (e.theme === 'apie') return apie();
     if (e.theme === 'hanei') return hanei();
     if (e.theme === 'b2l') return b2l();
+    if (e.theme === 'outside' && window.renderOutside) return window.renderOutside();
     return archive(e);
   };
 })();
